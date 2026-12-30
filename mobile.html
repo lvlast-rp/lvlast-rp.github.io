@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мої соцмережі | Посилання</title>
+    <!-- Підключення шрифту Inter -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <!-- Підключення іконок FontAwesome -->
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
+            color: #ffffff;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 440px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 28px;
+            padding: 40px 28px;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(255, 255, 255, 0.25);
+            margin-bottom: 18px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .avatar:hover {
+            transform: scale(1.05);
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .bio {
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .link-card {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            overflow: hidden;
+        }
+
+        .link-card i {
+            position: absolute;
+            left: 22px;
+            font-size: 1.35rem;
+            transition: transform 0.3s ease;
+        }
+
+        .link-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+        }
+
+        .link-card:hover i {
+            transform: scale(1.15);
+        }
+
+        /* Індивідуальне підсвічування при наведенні */
+        .telegram:hover {
+            background: linear-gradient(90deg, rgba(36, 161, 222, 0.25), rgba(36, 161, 222, 0.1));
+            border-color: #24A1DE;
+        }
+        .telegram i { color: #24A1DE; }
+
+        .youtube:hover {
+            background: linear-gradient(90deg, rgba(255, 0, 0, 0.25), rgba(255, 0, 0, 0.1));
+            border-color: #FF0000;
+        }
+        .youtube i { color: #FF0000; }
+
+        .instagram:hover {
+            background: linear-gradient(90deg, rgba(225, 48, 108, 0.25), rgba(131, 58, 180, 0.15));
+            border-color: #E1306C;
+        }
+        .instagram i { color: #E1306C; }
+
+        .vk:hover {
+            background: linear-gradient(90deg, rgba(0, 119, 255, 0.25), rgba(0, 119, 255, 0.1));
+            border-color: #0077FF;
+        }
+        .vk i { color: #0077FF; }
+
+        footer {
+            margin-top: 32px;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Замініть посилання в src на своє фото -->
+        <img src="https://unsplash.com" alt="Аватар" class="avatar">
+        
+        <h1>Твоє Ім'я або Нікнейм</h1>
+        <p class="bio">Короткий опис про себе. Наприклад: Контент-мейкер, стрімер та розробник 🚀</p>
+
+        <div class="links">
+            <!-- Замініть # на свої реальні посилання -->
+            <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="link-card telegram">
+                <i class="fa-brands fa-telegram"></i>
+                <span>Telegram</span>
+            </a>
+
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="link-card youtube">
+                <i class="fa-brands fa-youtube"></i>
+                <span>YouTube</span>
+            </a>
+
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="link-card instagram">
+                <i class="fa-brands fa-instagram"></i>
+                <span>Instagram</span>
+            </a>
+
+            <a href="https://vk.com" target="_blank" rel="noopener noreferrer" class="link-card vk">
+                <i class="fa-brands fa-vk"></i>
+                <span>ВКонтакті</span>
+            </a>
+        </div>
+
+        <footer>
+            © 2026 Всі права захищені
+        </footer>
+    </div>
+
+</body>
+</html>

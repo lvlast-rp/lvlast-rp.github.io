@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMP.FREE — Безкоштовний хостинг серверів SA-MP</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background: #0b0f19; color: #f8fafc; min-height: 100vh; }
+        
+        /* Навігація */
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 8%; border-bottom: 1px solid rgba(255,255,255,0.08); background: rgba(11,15,25,0.9); position: sticky; top: 0; z-index: 100; }
+        .logo { font-size: 1.5rem; font-weight: 800; color: #f97316; letter-spacing: -0.5px; }
+        .logo span { color: #fff; }
+        .btn { padding: 10px 22px; border-radius: 10px; font-weight: 600; cursor: pointer; border: none; transition: 0.2s; font-size: 0.95rem; }
+        .btn-primary { background: #f97316; color: #fff; }
+        .btn-primary:hover { background: #ea580c; transform: translateY(-2px); }
+        
+        /* Головний блок */
+        .hero { text-align: center; padding: 70px 20px 50px; max-width: 800px; margin: 0 auto; }
+        .badge { display: inline-block; background: rgba(249, 115, 22, 0.15); color: #fb923c; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 16px; border: 1px solid rgba(249, 115, 22, 0.3); }
+        h1 { font-size: 2.8rem; font-weight: 800; line-height: 1.15; margin-bottom: 18px; }
+        .hero p { color: #94a3b8; font-size: 1.1rem; margin-bottom: 30px; }
+
+        /* Форма створення */
+        .create-box { background: #131a2a; border: 1px solid rgba(255,255,255,0.1); padding: 28px; border-radius: 20px; max-width: 520px; margin: 0 auto; text-align: left; }
+        .input-group { margin-bottom: 16px; }
+        .input-group label { display: block; font-size: 0.85rem; color: #94a3b8; margin-bottom: 6px; }
+        .input-group input, .input-group select { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: #0b0f19; color: #fff; font-size: 1rem; }
+
+        /* Панель керування сервером (прихована до створення) */
+        .dashboard { display: none; max-width: 900px; margin: 30px auto; padding: 0 20px; }
+        .panel-card { background: #131a2a; border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 28px; }
+        .server-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 20px; margin-bottom: 20px; }
+        .status { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.9rem; padding: 6px 12px; border-radius: 8px; background: rgba(239, 68, 68, 0.15); color: #f87171; }
+        .status.online { background: rgba(34, 197, 94, 0.15); color: #4ade80; }
+        .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+        .btn-start { background: #22c55e; color: #fff; }
+        .btn-stop { background: #ef4444; color: #fff; }
+        .btn-restart { background: #3b82f6; color: #fff; }
+        
+        .ip-box { background: #0b0f19; padding: 14px 18px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.08); }
+        .console { background: #05080f; color: #22c55e; font-family: monospace; padding: 16px; border-radius: 12px; height: 220px; overflow-y: auto; font-size: 0.9rem; line-height: 1.5; border: 1px solid rgba(255,255,255,0.08); }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">SAMP<span>.HOST</span></div>
+    <button class="btn btn-primary" onclick="location.reload()">Новий сервер</button>
+</nav>
+
+<div class="hero" id="landing">
+    <div class="badge">🔥 100% Безкоштовно • Миттєвий запуск</div>
+    <h1>Створи свій сервер SA-MP за 10 секунд</h1>
+    <p>Безкоштовний хостинг на базі Linux та Docker. Свій порт, доступ до завантаження модів (.amx) та захист від DDoS.</p>
+
+    <div class="create-box">
+        <div class="input-group">
+            <label>Назва твого сервера (Hostname)</label>
+            <input type="text" id="srvName" placeholder="Наприклад: Ukraine RolePlay | Bonus" value="My Free SAMP Server">
+        </div>
+        <div class="input-group">
+            <label>Стартовий мод</label>
+            <select id="srvMod">
+                <option value="grandlarc">Grand Larceny (Стандартний)</option>
+                <option value="drift">Drift / DM Мод</option>
+                <option value="rp">Базовий RolePlay шаблон</option>
+            </select>
+        </div>
+        <button class="btn btn-primary" style="width: 100%; padding: 14px;" onclick="createServer()">
+            <i class="fa-solid fa-rocket"></i> Створити сервер безкоштовно
+        </button>
+    </div>
+</div>
+
+<div class="dashboard" id="dashboard">
+    <div class="panel-card">
+        <div class="server-header">
+            <div>
+                <h2 id="dashTitle">My Free SAMP Server</h2>
+                <small style="color: #94a3b8;">Тариф: Free (50 слотів • 512 MB RAM)</small>
+            </div>
+            <div class="status" id="srvStatus">● Офлайн</div>
+        </div>
+
+        <div class="ip-box">
+            <span>IP адреса: <strong id="srvIp" style="color: #f97316;">https://your-domain.com</strong></span>
+            <button class="btn" style="background: rgba(255,255,255,0.1); color: #fff; padding: 6px 12px;" onclick="copyIp()">Копіювати IP</button>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-start" onclick="serverAction('start')"><i class="fa-solid fa-play"></i> Запустити</button>
+            <button class="btn btn-stop" onclick="serverAction('stop')"><i class="fa-solid fa-stop"></i> Зупинити</button>
+            <button class="btn btn-restart" onclick="serverAction('restart')"><i class="fa-solid fa-rotate"></i> Рестарт</button>
+        </div>
+
+        <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 8px;">Консоль сервера (server_log.txt):</p>
+        <div class="console" id="consoleLog">
+            [SYSTEM] Сервер створено. Натисніть "Запустити" для старту...
+        </div>
+    </div>
+</div>
+
+<script>
+    // Вкажіть тут IP вашого майбутнього VPS-сервера з Python API
+    const API_URL = "http://ВАШ_IP_СЕРВЕРА:8000"; 
+    let currentPort = Math.floor(Math.random() * (9000 - 7777 + 1)) + 7777;
+
+    function log(text) {
+        const c = document.getElementById('consoleLog');
+        c.innerHTML += `<br>[${new Date().toLocaleTimeString()}] ${text}`;
+        c.scrollTop = c.scrollHeight;
+    }
+
+    async function createServer() {
+        const name = document.getElementById('srvName').value || "SA-MP Server";
+        document.getElementById('dashTitle').innerText = name;
+        document.getElementById('srvIp').innerText = `185.100.200.10:${currentPort}`;
+        
+        document.getElementById('landing').style.display = 'none';
+        document.getElementById('dashboard').style.display = 'block';
+        log(`Виділено порт ${currentPort}. Підготовка Docker-контейнера...`);
+
+        // Запит до реального бекенду (коли ви запустите Python-скрипт на VPS)
+        try {
+            await fetch(`${API_URL}/create?port=${currentPort}&name=${encodeURIComponent(name)}`, { method: 'POST' });
+        } catch (e) {
+            log(`[INFO] Демо-режим (підключіть Python API на VPS для реального запуску).`);
+        }
+    }
+
+    async function serverAction(action) {
+        const status = document.getElementById('srvStatus');
+        if (action === 'start') {
+            status.className = 'status online';
+            status.innerText = '● Онлайн (0/50)';
+            log('Запуск samp03svr... Завантаження плагінів та мода...');
+            log('Number of vehicle models: 45. Сервер успішно запущено!');
+        } else if (action === 'stop') {
+            status.className = 'status';
+            status.innerText = '● Офлайн';
+            log('Сервер зупинено.');
+        } else {
+            log('Перезавантаження сервера...');
+            setTimeout(() => serverAction('start'), 1000);
+        }
+
+        try {
+            await fetch(`${API_URL}/${action}?port=${currentPort}`, { method: 'POST' });
+        } catch (e) {}
+    }
+
+    function copyIp() {
+        navigator.clipboard.writeText(document.getElementById('srvIp').innerText);
+        alert('IP скопійовано!');
+    }
+</script>
+</body>
+</html>

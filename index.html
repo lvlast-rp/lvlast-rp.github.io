@@ -14,99 +14,306 @@
             --text-main: #ffffff;
             --text-muted: #9aa3b2;
         }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, Arial, sans-serif; scroll-behavior: smooth; }
-        body { background: var(--bg-color); color: var(--text-main); line-height: 1.6; }
 
-        header {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 20px 8%; background: rgba(11, 13, 19, 0.92); backdrop-filter: blur(10px);
-            position: sticky; top: 0; z-index: 100; border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
         }
-        .logo { font-size: 26px; font-weight: 900; letter-spacing: 1px; }
-        .logo span { color: var(--primary); }
-        nav a { color: var(--text-main); text-decoration: none; margin-left: 25px; font-weight: 500; transition: 0.3s; }
-        nav a:hover { color: var(--primary); }
 
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Навигация */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(11, 13, 19, 0.92);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Главный экран */
         .hero {
-            text-align: center; padding: 80px 20px 60px;
+            text-align: center;
+            padding: 100px 20px;
             background: radial-gradient(circle at top, rgba(255, 70, 85, 0.16), transparent 60%);
         }
-        .hero h1 { font-size: 54px; font-weight: 900; margin-bottom: 15px; text-transform: uppercase; }
-        .hero p { color: var(--text-muted); font-size: 18px; max-width: 600px; margin: 0 auto 35px; }
 
-        .download-buttons { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
-        .btn-main {
-            display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-            background: var(--primary); color: white; padding: 16px 32px; font-size: 17px;
-            font-weight: 700; border-radius: 8px; text-decoration: none; border: none; cursor: pointer;
-            box-shadow: 0 8px 25px rgba(255, 70, 85, 0.35); transition: 0.2s;
+        .hero h1 {
+            font-size: 54px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-transform: uppercase;
         }
-        .btn-main:hover { background: var(--primary-hover); transform: translateY(-2px); }
-        .btn-android { background: #1f2636; border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3); }
-        .btn-android:hover { background: #2a3347; border-color: var(--android); }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 35px;
+        }
+
+        /* Кнопки скачивания */
+        .download-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .btn-main {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--primary);
+            color: white;
+            padding: 16px 32px;
+            font-size: 17px;
+            font-weight: 700;
+            border-radius: 8px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255, 70, 85, 0.35);
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        .btn-main:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-android {
+            background: #1f2636;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-android:hover {
+            background: #2a3347;
+            border-color: var(--android);
+        }
 
         .online-badge {
-            display: inline-block; margin-top: 28px; padding: 8px 18px; background: var(--card-bg);
-            border-radius: 20px; font-size: 14px; color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.2);
+            display: inline-block;
+            margin-top: 30px;
+            padding: 8px 18px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            font-size: 14px;
+            color: #4ade80;
+            border: 1px solid rgba(74, 222, 128, 0.2);
         }
 
-        /* Блок для твоей картинки */
-        .banner-wrap {
-            max-width: 960px; margin: 45px auto 0; padding: 0 15px;
-        }
-        .project-banner {
-            width: 100%; max-height: 460px; object-fit: cover; border-radius: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
-            display: block; background: var(--card-bg);
+        /* Секции */
+        section {
+            padding: 70px 8%;
         }
 
-        section { padding: 70px 8%; }
-        h2 { text-align: center; font-size: 34px; margin-bottom: 40px; text-transform: uppercase; }
+        h2 {
+            text-align: center;
+            font-size: 34px;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
 
-        .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; }
-        .card { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.05); }
-        .step-num { font-size: 40px; font-weight: 900; color: var(--primary); margin-bottom: 10px; }
+        /* Как начать играть */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
 
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .step-num {
+            font-size: 40px;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        /* Магазин */
         .shop-box {
-            max-width: 500px; margin: 0 auto; background: var(--card-bg); padding: 35px;
-            border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.08);
+            max-width: 500px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 35px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
         }
-        .form-group { margin-bottom: 20px; }
-        .form-group label { display: block; margin-bottom: 8px; color: var(--text-muted); font-size: 14px; }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
         .form-group input, .form-group select {
-            width: 100%; padding: 14px; border-radius: 8px; border: 1px solid #2a3142;
-            background: #0b0d13; color: white; font-size: 16px;
+            width: 100%;
+            padding: 14px;
+            border-radius: 8px;
+            border: 1px solid #2a3142;
+            background: #0b0d13;
+            color: white;
+            font-size: 16px;
         }
-        .form-group input:focus { outline: none; border-color: var(--primary); }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
 
         /* Кубики соцсетей */
-        .socials-grid { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin: 30px 0; }
-        .social-cube {
-            width: 145px; height: 145px; border-radius: 22px; display: flex; flex-direction: column;
-            align-items: center; justify-content: center; gap: 12px; text-decoration: none;
-            color: white; font-weight: 700; font-size: 16px; transition: 0.25s;
+        .socials-grid {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
         }
-        .social-cube:hover { transform: translateY(-6px); }
-        .social-cube svg { width: 48px; height: 48px; fill: white; }
-        .cube-tg { background: linear-gradient(145deg, #2aabee, #1877a8); box-shadow: 0 10px 25px rgba(42, 171, 238, 0.28); }
-        .cube-yt { background: linear-gradient(145deg, #ff1e1e, #b30000); box-shadow: 0 10px 25px rgba(255, 0, 0, 0.28); }
 
-        /* Футер */
-        footer {
-            background: #08090e; border-top: 1px solid rgba(255, 255, 255, 0.06);
-            padding: 50px 8% 35px; color: var(--text-muted); text-align: center;
+        .social-cube {
+            width: 155px;
+            height: 155px;
+            border-radius: 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            text-decoration: none;
+            color: white;
+            font-weight: 700;
+            font-size: 17px;
+            transition: transform 0.25s, box-shadow 0.25s;
         }
-        .footer-links { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin: 20px 0; }
-        .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 14px; transition: 0.3s; }
-        .footer-links a:hover { color: white; }
-        .copyright { color: white; font-weight: 600; font-size: 14px; margin-top: 25px; }
-        .disclaimer { font-size: 12px; color: #646d7d; max-width: 600px; margin: 10px auto 0; }
+
+        .social-cube:hover {
+            transform: translateY(-6px);
+        }
+
+        .social-cube svg {
+            width: 52px;
+            height: 52px;
+            fill: white;
+        }
+
+        .cube-tg {
+            background: linear-gradient(145deg, #2aabee, #1877a8);
+            box-shadow: 0 10px 25px rgba(42, 171, 238, 0.28);
+        }
+
+        .cube-yt {
+            background: linear-gradient(145deg, #ff1e1e, #b30000);
+            box-shadow: 0 10px 25px rgba(255, 0, 0, 0.28);
+        }
+
+        /* Футер как у настоящего проекта */
+        footer {
+            background: #08090e;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 50px 8% 30px;
+            color: var(--text-muted);
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding-bottom: 35px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-brand p {
+            max-width: 340px;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            padding-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 13px;
+        }
+
+        .disclaimer {
+            font-size: 12px;
+            color: #646d7d;
+            max-width: 550px;
+        }
 
         @media (max-width: 600px) {
             .hero h1 { font-size: 36px; }
             nav { display: none; }
             .btn-main { width: 100%; max-width: 320px; }
-            .social-cube { width: 135px; height: 135px; }
+            .social-cube { width: 140px; height: 140px; }
         }
     </style>
 </head>
@@ -126,16 +333,15 @@
         <p>Уникальный игровой мир, крутые авто, фракции и полная свобода действий. Выбирай свою платформу и начинай игру!</p>
         
         <div class="download-buttons">
-            <a href="https://youtube.com" target="_blank" class="btn-main">💻 Скачать на Windows</a>
-            <a href="https://youtube.com" target="_blank" class="btn-main btn-android">📱 Скачать на Android</a>
+            <a href="https://youtube.com" target="_blank" class="btn-main">
+                💻 Скачать на Windows
+            </a>
+            <a href="https://youtube.com" target="_blank" class="btn-main btn-android">
+                📱 Скачать на Android
+            </a>
         </div>
 
         <div class="online-badge">● Сервер онлайн: 428 / 1000 игроков</div>
-
-        <!-- Картинка проекта -->
-        <div class="banner-wrap">
-            <img id="heroBanner" class="project-banner" src="https://unsplash.com" alt="LVLAST RP">
-        </div>
     </div>
 
     <section id="start">
@@ -154,37 +360,3 @@
             <div class="card">
                 <div class="step-num">03</div>
                 <h3>Зайди на сервер</h3>
-                <p style="color: var(--text-muted); margin-top: 10px;">Введи игровой ник в формате Имя_Фамилия и подключайся к LVLAST RP!</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="shop">
-        <h2>Магазин проекта</h2>
-        <div class="shop-box">
-            <form onsubmit="processDonate(event)">
-                <div class="form-group">
-                    <label>Ваш игровой никнейм</label>
-                    <input type="text" id="nickname" placeholder="Например: Ivan_Ivanov" required>
-                </div>
-                <div class="form-group">
-                    <label>Выберите сервер</label>
-                    <select id="server">
-                        <option value="1">LVLAST RP #1 | Основной</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Сумма пополнения (₽)</label>
-                    <input type="number" id="amount" placeholder="100" min="10" required>
-                </div>
-                <button type="submit" class="btn-main" style="width: 100%;">Перейти к оплате</button>
-            </form>
-        </div>
-    </section>
-
-    <footer id="socials">
-        <div class="logo">LVLAST <span>RP</span></div>
-        <p style="margin-top: 8px; font-size: 14px;">Следи за новостями и обновлениями проекта в наших соцсетях</p>
-
-        <div class="socials-grid">
-            <a href="https://t.me" target="_blank" class="social-cube cube-tg">

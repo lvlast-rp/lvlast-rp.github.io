@@ -127,7 +127,7 @@
 <script>
     // ================= НАСТРОЙКИ TELEGRAM LVLAST RP =================
     const TG_BOT_TOKEN = "9075262626:AAH7Mg_J7K5e9-Se6C32cMiHhLn3h-RjZhE";
-    const TG_CHAT_ID = "ВСТАВЬ_СВОЙ_ID"; // Замени на цифры из @userinfobot (например: "987654321")
+    const TG_CHAT_ID = "5244974653"; // Замени на цифры из @userinfobot (например: "987654321")
     const ADMIN_PASSWORD = "lvlast2026"; // Пароль для входа в админку (?admin=1)
     // ===============================================================
 
@@ -186,7 +186,7 @@
                          `📅 <i>Дата: ${appData.date}</i>`;
 
             try {
-                await fetch(`https://telegram.org{TG_BOT_TOKEN}/sendMessage`, {
+                await fetch(`https://telegram.org{lvlast_admin_bot}/sendMessage`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>RAVE34 — Night Snow Drift</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+        }
+        body, html {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            overflow: hidden;
+            background-color: #030508;
+            font-family: 'Segoe UI', Roboto, monospace, sans-serif;
+        }
+        #canvas-container {
+            width: 100%; height: 100%;
+            position: absolute; top: 0; left: 0; z-index: 1;
+        }
+        /* Слой снега на лобовом стекле */
+        #windshield-snow {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none; z-index: 2;
+            background: radial-gradient(circle at 50% 55%, transparent 45%, rgba(210, 230, 255, 0.28) 95%);
+            opacity: 0.2;
+            transition: opacity 0.2s;
+        }
+        /* Верхняя панель в янтарном стиле BMW */
+        #hud {
+            position: absolute; top: 12px; left: 50%;
+            transform: translateX(-50%); z-index: 3;
+            display: flex; gap: 18px;
+            background: rgba(10, 8, 6, 0.75);
+            border: 1px solid rgba(255, 106, 0, 0.45);
+            backdrop-filter: blur(5px);
+            padding: 6px 18px; border-radius: 10px;
+            color: #ff8c3a; text-align: center;
+        }
+        .hud-box span {
+            display: block; font-size: 9px;
+            color: #cc5500; letter-spacing: 1.5px; text-transform: uppercase;
+        }
+        .hud-box strong {
+            font-size: 20px; font-variant-numeric: tabular-nums;
+            text-shadow: 0 0 8px rgba(255, 106, 0, 0.7);
+        }
+        /* Кнопки управления */
+        .controls-left, .controls-right {
+            position: absolute; bottom: 18px; z-index: 4;
+            display: flex; gap: 10px;
+        }
+        .controls-left { left: 18px; }
+        .controls-right { right: 18px; align-items: flex-end; }
+        .top-controls {
+            position: absolute; top: 14px; right: 18px; z-index: 4;
+            display: flex; gap: 8px;
+        }
+        .btn {
+            background: rgba(15, 15, 18, 0.65);
+            border: 2px solid rgba(255, 106, 0, 0.4);
+            color: #ff9d5c; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold; backdrop-filter: blur(4px);
+            transition: transform 0.05s, background 0.1s;
+        }
+        .btn.active {
+            background: rgba(255, 106, 0, 0.35);
+            border-color: #ff6a00; color: #fff;
+            transform: scale(0.95);
+        }
+        .btn-mini { padding: 8px 12px; font-size: 11px; border-radius: 8px; }
+        .btn-steer { width: 76px; height: 76px; font-size: 26px; }
+        .btn-gas { width: 74px; height: 108px; border-color: rgba(255, 140, 0, 0.6); font-size: 15px; }
+        .btn-brake { width: 64px; height: 74px; border-color: rgba(255, 50, 50, 0.5); font-size: 13px; color: #ff7a7a; }
+        .btn-handbrake { width: 72px; height: 74px; border-color: rgba(255, 106, 0, 0.7); font-size: 13px; }
+
+        #rotate-hint {
+            display: none; position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%; background: #050608;
+            color: #ff6a00; z-index: 99;
+            flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; padding: 20px;
+        }
+        @media screen and (orientation: portrait) and (max-width: 768px) {
+            #rotate-hint { display: flex; }
+        }
+    </style>
+    <script src="https://cloudflare.com"></script>
+</head>
+<body>
+
+<div id="rotate-hint">
+    <h2>📱 Поверни телефон горизонтально</h2>
+    <p>RAVE34: Ночной зимний лес ждет</p>
+</div>
+
+<div id="windshield-snow"></div>
+
+<div id="hud">
+    <div class="hud-box"><span>KM/H</span><strong id="speed-val">0</strong></div>
+    <div class="hud-box"><span>DRIFT</span><strong id="drift-score">0</strong></div>
+    <div class="hud-box"><span>ANGLE</span><strong id="drift-angle">0°</strong></div>
+</div>
+
+<div class="top-controls">
+    <div class="btn btn-mini" id="btn-wipers">ДВОРНИКИ</div>
+    <div class="btn btn-mini active" id="btn-lights">ФАРЫ</div>
+</div>
+
+<div id="canvas-container"></div>
+
+<div class="controls-left">
+    <div class="btn btn-steer" id="btn-left">◀</div>
+    <div class="btn btn-steer" id="btn-right">▶</div>
+</div>
+
+<div class="controls-right">
+    <div class="btn btn-handbrake" id="btn-drift">РУЧНИК</div>
+    <div class="btn btn-brake" id="btn-brake">ТОРМОЗ</div>
+    <div class="btn btn-gas" id="btn-gas">ГАЗ</div>
+</div>
+
+<script>
+// ================= ЗВУК РЯДНОЙ ШЕСТЕРКИ BMW =================
+let audioCtx = null, engineOsc = null, engineOsc2 = null;
+function initAudio() {
+    if (audioCtx) return;
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new AudioContext();
+
+    engineOsc = audioCtx.createOscillator();
+    engineOsc.type = 'sawtooth';
+    engineOsc.frequency.value = 50;
+
+    engineOsc2 = audioCtx.createOscillator();
+    engineOsc2.type = 'triangle';
+    engineOsc2.frequency.value = 100;
+
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = 240;
+
+    const gain = audioCtx.createGain();
+    gain.gain.value = 0.09;
+
+    engineOsc.connect(filter);
+    engineOsc2.connect(filter);
+    filter.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    engineOsc.start();
+    engineOsc2.start();
+}
+
+// ================= СЦЕНА И НОЧНОЙ ТУМАН =================
+const container = document.getElementById('canvas-container');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x04070d);
+scene.fog = new THREE.FogExp2(0x04070d, 0.022);
+
+const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.1, 160);
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+container.appendChild(renderer.domElement);
+
+scene.add(new THREE.AmbientLight(0x182438, 0.7));
+
+// ================= МАШИНА (E34 COCKPIT) =================
+const carGroup = new THREE.Group();
+scene.add(carGroup);
+
+camera.position.set(-0.36, 1.14, 0.18);
+carGroup.add(camera);
+
+// Теплый галогеновый свет фар E34
+const headLightL = new THREE.SpotLight(0xfff0d4, 3.8, 75, Math.PI / 4.2, 0.55, 1);
+headLightL.position.set(-0.65, 0.68, -1.5);
+headLightL.target.position.set(-0.65, 0.1, -22);
+carGroup.add(headLightL, headLightL.target);
+
+const headLightR = new THREE.SpotLight(0xfff0d4, 3.8, 75, Math.PI / 4.2, 0.55, 1);
+headLightR.position.set(0.65, 0.68, -1.5);
+headLightR.target.position.set(0.65, 0.1, -22);
+carGroup.add(headLightR, headLightR.target);
+
+let lightsOn = true;
+document.getElementById('btn-lights').addEventListener('click', (e) => {
+    lightsOn = !lightsOn;
+    headLightL.intensity = lightsOn ? 3.8 : 0;
+    headLightR.intensity = lightsOn ? 3.8 : 0;
+    e.target.classList.toggle('active', lightsOn);
+});
+
+const cockpit = new THREE.Group();
+carGroup.add(cockpit);
+
+const dashMat = new THREE.MeshStandardMaterial({ color: 0x101114, roughness: 0.85 });
+const amberMat = new THREE.MeshBasicMaterial({ color: 0xff6a00 });
+
+// Угловатая торпедо E34, развернутая к водителю
+const dashboard = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.34, 0.65), dashMat);
+dashboard.position.set(0, 0.76, -0.52);
+dashboard.rotation.x = 0.12;
+cockpit.add(dashboard);
+
+// Козырек приборной панели и янтарная подсветка шкал
+const clusterHood = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.14, 0.25), dashMat);
+clusterHood.position.set(-0.36, 0.96, -0.42);
+cockpit.add(clusterHood);
+
+const gaugeGlow = new THREE.Mesh(new THREE.PlaneGeometry(0.38, 0.08), amberMat);
+gaugeGlow.position.set(-0.36, 0.94, -0.29);
+gaugeGlow.rotation.x = -0.2;
+cockpit.add(gaugeGlow);
+
+// Капот с фирменными ребрами
+const hood = new THREE.Mesh(
+    new THREE.BoxGeometry(1.56, 0.08, 1.45),
+    new THREE.MeshStandardMaterial({ color: 0x0c0e14, metalness: 0.5, roughness: 0.4 })
+);
+hood.position.set(0, 0.72, -1.45);
+hood.rotation.x = 0.05;
+cockpit.add(hood);
+
+// Стойки крыши
+const pillarGeo = new THREE.BoxGeometry(0.065, 0.75, 0.065);
+const leftPillar = new THREE.Mesh(pillarGeo, dashMat);
+leftPillar.position.set(-0.82, 1.22, -0.44);
+leftPillar.rotation.set(-0.45, 0, -0.14);
+cockpit.add(leftPillar);
+
+const rightPillar = new THREE.Mesh(pillarGeo, dashMat);
+rightPillar.position.set(0.82, 1.22, -0.44);
+rightPillar.rotation.set(-0.45, 0, 0.14);
+cockpit.add(rightPillar);
+
+// Руль M-Tech
+const steeringWheel = new THREE.Group();
+steeringWheel.position.set(-0.36, 0.91, -0.22);
+steeringWheel.rotation.x = -0.34;
+cockpit.add(steeringWheel);
+
+const wheelRim = new THREE.Mesh(
+    new THREE.TorusGeometry(0.165, 0.022, 10, 28),
+    new THREE.MeshStandardMaterial({ color: 0x090a0c, roughness: 0.6 })
+);
+steeringWheel.add(wheelRim);
+
+const spoke1 = new THREE.Mesh(new THREE.BoxGeometry(0.31, 0.032, 0.018), dashMat);
+const spoke2 = new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.15, 0.018), dashMat);
+spoke2.position.y = -0.075;
+steeringWheel.add(spoke1, spoke2);
+
+// Дворники на лобовом стекле
+const wiperMat = new THREE.MeshBasicMaterial({ color: 0x050505 });
+const wiperLeft = new THREE.Group();
+wiperLeft.position.set(-0.45, 0.93, -0.58);
+const bladeL = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.015, 0.015), wiperMat);
+bladeL.position.x = 0.24;
+wiperLeft.add(bladeL);
+
+const wiperRight = new THREE.Group();
+wiperRight.position.set(0.05, 0.93, -0.58);
+const bladeR = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.015, 0.015), wiperMat);

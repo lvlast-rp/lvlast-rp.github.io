@@ -113,14 +113,25 @@
 </head>
 <body>
 
-    <header>
+        <header>
         <div class="logo">LVLAST <span>RP</span></div>
-        <nav>
-            <a href="#start">Начать играть</a>
-            <a href="#shop">Магазин</a>
-            <a href="#socials">Соцсети</a>
-        </nav>
+        <button type="button" onclick="document.getElementById('sideMenu').style.right='0';document.getElementById('sideBg').style.display='block';" style="background: transparent; border: 1px solid rgba(255,255,255,0.25); border-radius: 8px; padding: 9px 11px; cursor: pointer; display: flex; flex-direction: column; gap: 5px;">
+            <span style="display: block; width: 24px; height: 2.5px; background: #ffffff; border-radius: 2px;"></span>
+            <span style="display: block; width: 24px; height: 2.5px; background: #ffffff; border-radius: 2px;"></span>
+            <span style="display: block; width: 24px; height: 2.5px; background: #ffffff; border-radius: 2px;"></span>
+        </button>
     </header>
+
+    <div id="sideBg" onclick="document.getElementById('sideMenu').style.right='-100%';this.style.display='none';" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 998;"></div>
+    <div id="sideMenu" style="position: fixed; top: 0; right: -100%; width: 260px; height: 100vh; background: #10141f; border-left: 1px solid rgba(255,255,255,0.1); z-index: 999; padding: 25px; display: flex; flex-direction: column; gap: 16px; transition: right 0.3s ease; box-shadow: -10px 0 30px rgba(0,0,0,0.8);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <span style="font-weight: 900; font-size: 20px; color: white;">LVLAST <span style="color: #ff4655;">RP</span></span>
+            <button type="button" onclick="document.getElementById('sideMenu').style.right='-100%';document.getElementById('sideBg').style.display='none';" style="background: none; border: none; color: #9aa3b2; font-size: 26px; cursor: pointer;">✕</button>
+        </div>
+        <a href="#start" onclick="document.getElementById('sideMenu').style.right='-100%';document.getElementById('sideBg').style.display='none';" style="color: white; text-decoration: none; font-size: 17px; font-weight: 600; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06);">🎮 Начать играть</a>
+        <a href="#shop" onclick="document.getElementById('sideMenu').style.right='-100%';document.getElementById('sideBg').style.display='none';" style="color: white; text-decoration: none; font-size: 17px; font-weight: 600; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06);">💎 Магазин</a>
+        <a href="#socials" onclick="document.getElementById('sideMenu').style.right='-100%';document.getElementById('sideBg').style.display='none';" style="color: white; text-decoration: none; font-size: 17px; font-weight: 600; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06);">📱 Соцсети</a>
+    </div>
 
     <div class="hero">
         <h1>Добро пожаловать в <span style="color: var(--primary);">LVLAST RP</span></h1>

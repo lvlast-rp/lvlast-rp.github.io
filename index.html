@@ -276,3 +276,42 @@
                 <svg viewBox="0 0 24 24"><path d="M12 1c-4.97 0-9 4.03-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7c0-4.97-4.03-9-9-9z"/></svg>
                 <span>Поддержка</span>
             </a>
+
+<audio id="bgMusic" src="./music.mp3" loop preload="auto"></audio>
+
+<button id="musicBtn" type="button" onclick="toggleMusic()" style="position: fixed; bottom: 20px; left: 20px; z-index: 999; background: rgba(21, 25, 36, 0.9); color: #ffffff; border: 1px solid rgba(255, 70, 85, 0.45); padding: 10px 16px; border-radius: 50px; font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; backdrop-filter: blur(8px); box-shadow: 0 6px 20px rgba(0,0,0,0.5);">
+    <span>🔇 Включить музыку</span>
+</button>
+
+<script>
+(function() {
+    const audio = document.getElementById('bgMusic');
+    const btn = document.getElementById('musicBtn');
+    audio.volume = 0.35; // Громкость 35%, чтобы не оглушить игрока
+
+    function updateBtn() {
+        btn.innerHTML = audio.paused ? '<span>🔇 Включить музыку</span>' : '<span>🔊 Музыка играет</span>';
+    }
+
+    window.toggleMusic = function() {
+        if (audio.paused) {
+            audio.play();
+        } else {
+            audio.pause();
+        }
+        updateBtn();
+    };
+
+    // Пытаемся запустить сразу при входе
+    audio.play().then(updateBtn).catch(() => {
+        // Если браузер заблокировал автозапуск — включаем при первом нажатии на экран
+        const startOnTouch = () => {
+            audio.play().then(updateBtn);
+            document.removeEventListener('click', startOnTouch);
+            document.removeEventListener('touchstart', startOnTouch);
+        };
+        document.addEventListener('click', startOnTouch);
+        document.addEventListener('touchstart', startOnTouch);
+    });
+})();
+</script>

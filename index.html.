@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>RAVE34 — Winter Drive</title>
+<style>
+  *{box-sizing:border-box} html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050713;color:#eafaff;font-family:Arial,sans-serif}
+  #game{position:fixed;inset:0} canvas{display:block}
+  #hud{position:fixed;inset:0;pointer-events:none}
+  .brand{position:absolute;top:18px;left:18px;font-weight:900;letter-spacing:4px;font-size:clamp(17px,3vw,26px);color:#fff;text-shadow:0 0 8px #00eaff,0 0 22px #00aaff}
+  .sub{font-size:9px;letter-spacing:3px;color:#8cefff;margin-top:4px}
+  #speed{position:absolute;right:18px;top:18px;text-align:right;font-weight:800;font-size:clamp(25px,5vw,42px);text-shadow:0 0 14px #00dfff}
+  #speed small{display:block;font-size:10px;letter-spacing:3px;color:#9cecff}
+  #hint{position:absolute;left:50%;top:18px;transform:translateX(-50%);font-size:11px;letter-spacing:2px;color:#c6f8ff;text-align:center;text-shadow:0 0 8px #00cfff;white-space:nowrap}
+  #start{pointer-events:auto;position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);border:1px solid #00eaff;background:#061321dd;color:#fff;padding:16px 25px;border-radius:3px;letter-spacing:3px;font-weight:bold;box-shadow:0 0 20px #00cfff88;cursor:pointer}
+  #start:active{background:#06314a}
+  #bottom{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:2px;color:#a4eefa;text-align:center;text-shadow:0 0 8px #00cfff}
+  #mobile{display:none;position:absolute;bottom:25px;left:0;right:0;justify-content:space-between;padding:0 22px;pointer-events:auto}
+  .pad{display:flex;gap:12px}.control{width:58px;height:58px;border:1px solid #5deeff88;border-radius:50%;background:#061827aa;color:#eaffff;font-size:23px;box-shadow:0 0 13px #00dfff55;touch-action:none}
+  #brake{font-size:11px;letter-spacing:1px;width:66px;height:66px}
+  #music{pointer-events:auto;position:absolute;left:18px;bottom:18px;border:1px solid #5deeff88;background:#061827bb;color:#dffaff;padding:9px 12px;letter-spacing:1px;font-size:10px}
+  @media(max-width:700px){#mobile{display:flex}#bottom{bottom:102px;font-size:9px}#hint{top:67px;font-size:9px}.brand{top:14px;left:14px}#speed{top:13px;right:14px}#music{bottom:14px;left:14px}}
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div id="hud">
+  <div class="brand">RAVE34<div class="sub">WINTER DRIVE // 2026</div></div>
+  <div id="hint">NIGHT CITY · SNOWFALL · NEON LIGHTS</div>
+  <div id="speed">00 <small>KM/H</small></div>
+  <button id="start">НАЧАТЬ ПОЕЗДКУ</button>
+  <button id="music">♫ ВКЛЮЧИТЬ АТМОСФЕРУ</button>
+  <div id="bottom">WASD / ← → — УПРАВЛЕНИЕ · SPACE — ТОРМОЗ</div>
+  <div id="mobile">
+    <div class="pad"><button class="control" data-key="ArrowLeft">◀</button><button class="control" data-key="ArrowRight">▶</button></div>
+    <div class="pad"><button class="control" data-key="ArrowDown" id="brake">ТОРМОЗ</button><button class="control" data-key="ArrowUp">▲</button></div>
+  </div>
+</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const mount=document.getElementById('game');
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x050817);
+scene.fog=new THREE.FogExp2(0x081326,0.0105);
+const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,600);
+camera.position.set(0,2.0,4.5);
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(innerWidth,innerHeight);
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.15;
+mount.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0x9acbff,0x101526,1.2));
+const moon=new THREE.DirectionalLight(0x9bbcff,1.25);moon.position.set(-30,50,20);scene.add(moon);
+const cyan=new THREE.PointLight(0x00dfff,22,55);cyan.position.set(0,5,-14);scene.add(cyan);
+const pink=new THREE.PointLight(0xff168f,16,45);pink.position.set(12,4,-30);scene.add(pink);
+
+const mat=(color,rough=.7,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
+const snowMat=mat(0xdcecff,.95), roadMat=mat(0x101521,.9), dark=mat(0x05090f,.35,.65);
+const neon=(color)=>new THREE.MeshBasicMaterial({color});
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(500,600),snowMat);ground.rotation.x=-Math.PI/2;ground.position.set(0,-.09,-180);scene.add(ground);
+const road=new THREE.Mesh(new THREE.PlaneGeometry(13,600),roadMat);road.rotation.x=-Math.PI/2;road.position.set(0,-.04,-180);scene.add(road);
+for(const x of [-6.6,6.6]){const edge=new THREE.Mesh(new THREE.BoxGeometry(.12,.04,600),neon(0x00dfff));edge.position.set(x,.01,-180);scene.add(edge)}
+for(let z=8;z>-500;z-=12){const dash=new THREE.Mesh(new THREE.BoxGeometry(.12,.025,5),neon(0x9deeff));dash.position.set(0,.015,z);scene.add(dash)}
+// distant skyline and roadside buildings
+function building(x,z,w,h,d,color,signColor){
+ const g=new THREE.Group();const body=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color,.8));body.position.y=h/2;g.add(body);
+ for(let y=2;y<h-1;y+=2.8) for(let xx=-w/2+1;xx<w/2-0.5;xx+=2.2){
+  const win=new THREE.Mesh(new THREE.PlaneGeometry(.85,1.15),neon(Math.random()>.5?0x19dfff:0xff3ca6));
+  win.position.set(xx,y,d/2+.012);g.add(win);
+ }
+ const sign=new THREE.Mesh(new THREE.BoxGeometry(w*.72,.22,.08),neon(signColor));sign.position.set(0,h*.72,d/2+.08);g.add(sign);
+ g.position.set(x,0,z);scene.add(g);return g;
+}
+for(let z=-12;z>-480;z-=24){
+ building(-13-Math.random()*5,z,7+Math.random()*5,9+Math.random()*22,7,0x101b32,0x00dfff);
+ building(13+Math.random()*5,z-8,7+Math.random()*5,10+Math.random()*25,7,0x17152c,0xff168f);
+}
+// Christmas trees
+function tree(x,z,s=1){
+ const group=new THREE.Group();
+ const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.13*s,.2*s,.7*s,7),mat(0x55351e));trunk.position.y=.35*s;group.add(trunk);
+ for(let i=0;i<3;i++){const cone=new THREE.Mesh(new THREE.ConeGeometry((1.15-i*.23)*s,1.8*s,8),mat(i===1?0x075c51:0x064438));cone.position.y=(1.1+i*1.05)*s;group.add(cone)}
+ const star=new THREE.Mesh(new THREE.OctahedronGeometry(.22*s),neon(0xffd34e));star.position.y=4.1*s;group.add(star);
+ for(let i=0;i<22;i++){const a=i*2.4,r=(.35+(i%7)*.11)*s,y=(.8+(i%10)*.32)*s;const bulb=new THREE.Mesh(new THREE.SphereGeometry(.055*s,7,7),neon([0xff267e,0x00eaff,0xffd34e][i%3]));bulb.position.set(Math.cos(a)*r,y,Math.sin(a)*r);group.add(bulb)}
+ group.position.set(x,0,z);scene.add(group);
+}
+for(let z=-20;z>-470;z-=38){tree(-8.5,z,1.1);tree(8.5,z-17,.9)}
+// street lamps
+for(let z=5;z>-480;z-=28) for(const side of [-1,1]){
+ const pole=new THREE.Mesh(new THREE.CylinderGeometry(.07,.1,5,8),dark);pole.position.set(side*7.2,2.5,z);scene.add(pole);
+ const arm=new THREE.Mesh(new THREE.BoxGeometry(1.1,.08,.08),dark);arm.position.set(side*6.7,4.8,z);scene.add(arm);
+ const lamp=new THREE.Mesh(new THREE.SphereGeometry(.18,10,8),neon(0x9defff));lamp.position.set(side*6.2,4.72,z);scene.add(lamp);
+ const light=new THREE.PointLight(0x55dfff,3,12);light.position.copy(lamp.position);scene.add(light);
+}
+// cockpit, fixed to camera
+const cockpit=new THREE.Group();camera.add(cockpit);scene.add(camera);
+const dash=new THREE.Mesh(new THREE.BoxGeometry(2.65,.38,.85),mat(0x090e18,.32,.45));dash.position.set(0,-.72,-1.25);cockpit.add(dash);
+const hood=new THREE.Mesh(new THREE.BoxGeometry(2.8,.13,1.0),mat(0x111d2c,.25,.6));hood.position.set(0,-.55,-2.05);cockpit.add(hood);
+for(const x of [-1.24,1.24]){const pillar=new THREE.Mesh(new THREE.BoxGeometry(.13,1.45,.16),mat(0x070b12));pillar.position.set(x,.05,-2.25);pillar.rotation.z=x*.12;cockpit.add(pillar)}
+const wheel=new THREE.Mesh(new THREE.TorusGeometry(.38,.055,10,32),mat(0x030507,.3));wheel.position.set(0,-.82,-.72);cockpit.add(wheel);
+const hub=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.08,16),mat(0x26394a,.3,.7));hub.rotation.x=Math.PI/2;hub.position.set(0,-.82,-.72);cockpit.add(hub);
+const dashGlow=new THREE.Mesh(new THREE.BoxGeometry(1.1,.025,.03),neon(0x00eaff));dashGlow.position.set(0,-.53,-1.65);cockpit.add(dashGlow);
+// windshield faint reflections
+const glass=new THREE.Mesh(new THREE.PlaneGeometry(2.25,1.15),new THREE.MeshBasicMaterial({color:0x3c9eb5,transparent:true,opacity:.045,side:THREE.DoubleSide}));glass.position.set(0,.1,-2.3);cockpit.add(glass);
+
+const snowCount=1700, positions=new Float32Array(snowCount*3), velocities=[];
+for(let i=0;i<snowCount;i++){positions[i*3]=(Math.random()-.5)*90;positions[i*3+1]=Math.random()*30;positions[i*3+2]=-Math.random()*250+30;velocities.push(.025+Math.random()*.07)}
+const snowGeo=new THREE.BufferGeometry();snowGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));
+const flakes=new THREE.Points(snowGeo,new THREE.PointsMaterial({color:0xe6f7ff,size:.12,transparent:true,opacity:.85}));scene.add(flakes);
+
+let speed=0,steer=0,started=false,keys={};let roadOffset=0;
+const speedEl=document.getElementById('speed');
+function keyDown(e){keys[e.key.toLowerCase()]=true;if([' ','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))e.preventDefault()}
+function keyUp(e){keys[e.key.toLowerCase()]=false}
+addEventListener('keydown',keyDown);addEventListener('keyup',keyUp);
+document.querySelectorAll('.control').forEach(b=>{const k=b.dataset.key.toLowerCase();b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true;b.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
+document.getElementById('start').onclick=()=>{started=true;document.getElementById('start').style.display='none'};
+let audioCtx,osc;
+document.getElementById('music').onclick=()=>{if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();const gain=audioCtx.createGain();gain.gain.value=.025;gain.connect(audioCtx.destination);osc=audioCtx.createOscillator();osc.type='sine';osc.frequency.value=110;osc.connect(gain);osc.start();document.getElementById('music').textContent='♫ АТМОСФЕРА ВКЛЮЧЕНА'}else{audioCtx.close();audioCtx=null;document.getElementById('music').textContent='♫ ВКЛЮЧИТЬ АТМОСФЕРУ'}};
+let last=performance.now();
+function animate(now){
+ requestAnimationFrame(animate);const dt=Math.min((now-last)/16.67,2);last=now;
+ if(started){
+  const accel=keys['w']||keys['arrowup'],brake=keys['s']||keys['arrowdown']||keys[' '];
+  speed+=accel?.11*dt:0;speed-=brake?.22*dt:.035*dt;speed=THREE.MathUtils.clamp(speed,0,2.5);
+  const left=keys['a']||keys['arrowleft'],right=keys['d']||keys['arrowright'];
+  steer=THREE.MathUtils.lerp(steer,(left?1:0)-(right?1:0),.08*dt);
+  camera.position.x=THREE.MathUtils.lerp(camera.position.x,steer*3.1,.055*dt);
+  camera.position.y=2+Math.sin(now*.0015)*.012*speed;
+  camera.rotation.z=THREE.MathUtils.lerp(camera.rotation.z,-steer*.035,.06*dt);
+  roadOffset+=speed*dt*.8;
+  // scroll the roadside world toward the player for an endless road
+  scene.traverse(o=>{if(o.userData.scroll){o.position.z+=speed*dt*.8;if(o.position.z>18)o.position.z-=480}});
+  // move repeated scenery using tagged objects
+  speedEl.innerHTML=String(Math.round(speed*58)).padStart(2,'0')+' <small>KM/H</small>';
+ } else {camera.position.x=Math.sin(now*.00025)*.15}
+ const p=flakes.geometry.attributes.position.array;
+ for(let i=0;i<snowCount;i++){p[i*3+1]-=velocities[i]*dt;p[i*3+2]+=started?speed*dt*.28:0;if(p[i*3+1]<0){p[i*3+1]=28+Math.random()*5;p[i*3]=(Math.random()-.5)*90}if(p[i*3+2]>25)p[i*3+2]=-240}
+ flakes.geometry.attributes.position.needsUpdate=true;
+ renderer.render(scene,camera);
+}
+requestAnimationFrame(animate);
+// mark roadside objects for looping
+scene.children.forEach(o=>{if(o.position.z<0 && o!==ground && o!==road && o!==flakes)o.userData.scroll=true});
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+</script>
+</body>
+</html>

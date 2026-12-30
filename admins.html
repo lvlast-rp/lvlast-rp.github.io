@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LVLAST RP | Заявление на пост Администратора</title>
+    <style>
+        :root {
+            --bg: #0b0d12;
+            --card: #151821;
+            --accent: #ff4d00;
+            --accent-hover: #d94100;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --border: #262b38;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
+        body { background: var(--bg); color: var(--text); display: flex; justify-content: center; padding: 40px 15px; min-height: 100vh; }
+        .container { width: 100%; max-width: 650px; }
+        
+        header { text-align: center; margin-bottom: 30px; }
+        header h1 { font-size: 30px; color: #fff; text-transform: uppercase; letter-spacing: 1.5px; }
+        header span { color: var(--accent); }
+        header p { color: var(--muted); font-size: 14px; margin-top: 8px; }
+
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; box-shadow: 0 12px 30px rgba(0,0,0,0.5); }
+        .form-group { margin-bottom: 18px; }
+        label { display: block; margin-bottom: 6px; font-size: 14px; color: var(--muted); font-weight: 500; }
+        input, textarea {
+            width: 100%; padding: 12px 14px; background: #0e1017; border: 1px solid var(--border);
+            border-radius: 8px; color: #fff; font-size: 14px; outline: none; transition: 0.2s;
+        }
+        input:focus, textarea:focus { border-color: var(--accent); }
+        textarea { resize: vertical; min-height: 95px; }
+
+        .btn-submit {
+            width: 100%; padding: 14px; background: var(--accent); border: none; border-radius: 8px;
+            color: #fff; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.2s; margin-top: 8px;
+        }
+        .btn-submit:hover { background: var(--accent-hover); }
+
+        .hidden { display: none !important; }
+        .status-msg { text-align: center; margin-top: 16px; font-weight: 600; font-size: 14px; }
+
+        /* Стили админ-панели */
+        .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+        .btn-back { background: #262b38; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+        .app-item { background: #0e1017; border: 1px solid var(--border); padding: 16px; border-radius: 8px; margin-bottom: 15px; }
+        .app-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+        .badge { padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: bold; }
+        .badge-wait { background: #f59e0b22; color: #fbbf24; }
+        .badge-ok { background: #10b98122; color: var(--success); }
+        .badge-no { background: #ef444422; color: var(--danger); }
+        .app-body p { font-size: 14px; margin-bottom: 6px; line-height: 1.5; color: #cbd5e1; }
+        .app-body b { color: #fff; }
+        .app-actions { display: flex; gap: 10px; margin-top: 14px; }
+        .btn-ok { flex: 1; padding: 9px; background: var(--success); border: none; border-radius: 6px; color: #fff; cursor: pointer; font-weight: bold; }
+        .btn-no { flex: 1; padding: 9px; background: var(--danger); border: none; border-radius: 6px; color: #fff; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1><span>LVLAST</span> RP</h1>
+        <p id="subTitle">Заявление на пост Игрового Помощника / Администратора</p>
+    </header>
+
+    <!-- ФОРМА ДЛЯ ИГРОКОВ (Видна всем по умолчанию) -->
+    <div id="playerSection" class="card">
+        <form id="adminForm">
+            <div class="form-group">
+                <label>Ваш игровой ник (Nick_Name):</label>
+                <input type="text" id="nickname" placeholder="Например: Artem_Sokolov" required>
+            </div>
+            <div class="form-group">
+                <label>Ваш реальный возраст:</label>
+                <input type="number" id="age" min="13" max="50" placeholder="Например: 16" required>
+            </div>
+            <div class="form-group">
+                <label>Игровой уровень (LVL) и скриншот статистики (/stats + /time):</label>
+                <input type="text" id="stats" placeholder="12 LVL | Ссылка на Imgur / Yapx" required>
+            </div>
+            <div class="form-group">
+                <label>Ваш Discord или Telegram для связи:</label>
+                <input type="text" id="contact" placeholder="Discord: username или TG: @username" required>
+            </div>
+            <div class="form-group">
+                <label>Средний суточный онлайн (в часах):</label>
+                <input type="text" id="online" placeholder="Например: 4-5 часов" required>
+            </div>
+            <div class="form-group">
+                <label>Почему именно вы должны занять пост администратора? (Опыт, качества):</label>
+                <textarea id="reason" placeholder="Опишите ваш опыт в SAMP, знание правил сервера и мотивацию..." required></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Отправить заявление</button>
+            <div id="statusMsg" class="status-msg"></div>
+        </form>
+    </div>
+
+    <!-- СЕКРЕТНАЯ АДМИН-ПАНЕЛЬ (Открывается только по ссылке ?admin=1) -->
+    <div id="adminSection" class="card hidden">
+        <div id="adminLogin">
+            <h3 style="margin-bottom: 15px; text-align: center;">Вход для Старшей Администрации LVLAST RP</h3>
+            <div class="form-group">
+                <label>Пароль доступа:</label>
+                <input type="password" id="adminPass" placeholder="Введите секретный пароль...">
+            </div>
+            <button class="btn-submit" onclick="checkAdmin()">Авторизоваться</button>
+        </div>
+
+        <div id="adminPanel" class="hidden">
+            <div class="admin-header">
+                <h3>Панель проверки заявок</h3>
+                <button class="btn-back" onclick="exitAdmin()">Выйти к форме</button>
+            </div>
+            <p style="font-size: 13px; color: var(--muted); margin-bottom: 15px;">
+                Все заявки игроков автоматически дублируются в Discord-канал администрации. Здесь отображаются локальные заявки текущего браузера.
+            </p>
+            <div id="applicationsList"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ================= НАСТРОЙКИ LVLAST RP =================
+    const DISCORD_WEBHOOK_URL = "ТВОЯ_ССЫЛКА_НА_ВЕБХУК"; // Вставь сюда вебхук Discord
+    const ADMIN_PASSWORD = "lvlast2026"; // Секретный пароль для админов
+    // =======================================================
+
+    // Проверка секретного параметра в ссылке (?admin=1)
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('admin') === '1') {
+        document.getElementById('playerSection').classList.add('hidden');
+        document.getElementById('adminSection').classList.remove('hidden');
+        document.getElementById('subTitle').textContent = "Закрытый раздел администрации";
+    }
+
+    function exitAdmin() {
+        window.location.href = window.location.pathname;
+    }
+
+    function checkAdmin() {
+        const pass = document.getElementById('adminPass').value;
+        if (pass === ADMIN_PASSWORD) {
+            document.getElementById('adminLogin').classList.add('hidden');
+            document.getElementById('adminPanel').classList.remove('hidden');
+            renderApplications();
+        } else {
+            alert("Неверный пароль доступа!");
+        }
+    }
+
+    document.getElementById('adminForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const statusMsg = document.getElementById('statusMsg');
+        statusMsg.style.color = "#fbbf24";
+        statusMsg.textContent = "Отправка заявления...";
+
+        const appData = {
+            id: Date.now(),
+            nickname: document.getElementById('nickname').value,
+            age: document.getElementById('age').value,
+            stats: document.getElementById('stats').value,
+            contact: document.getElementById('contact').value,
+            online: document.getElementById('online').value,
+            reason: document.getElementById('reason').value,
+            status: 'На рассмотрении',
+            date: new Date().toLocaleString('ru-RU')
+        };
+
+        // Сохранение в память браузера
+        const apps = JSON.parse(localStorage.getItem('lvlast_apps') || '[]');
+        apps.unshift(appData);
+        localStorage.setItem('lvlast_apps', JSON.stringify(apps));
+
+        // Отправка в Discord Webhook
+        if (DISCORD_WEBHOOK_URL.startsWith("http")) {
+            const payload = {
+                username: "LVLAST RP | Набор в команду",
+                embeds: [{
+                    title: "🔥 Новое заявление на пост Администратора!",
+                    color: 16731392,
+                    fields: [
+                        { name: "👤 Игровой ник", value: appData.nickname, inline: true },
+                        { name: "🎂 Возраст", value: appData.age, inline: true },
+                        { name: "⏱ Онлайн", value: appData.online, inline: true },
+                        { name: "📊 Статистика", value: appData.stats, inline: false },
+                        { name: "📱 Связь (DS/TG)", value: appData.contact, inline: false },
+                        { name: "📝 О себе и опыт", value: appData.reason, inline: false }
+                    ],
+                    footer: { text: "LVLAST RP • Дата: " + appData.date }
+                }]
+            };
+

@@ -63,7 +63,7 @@
 
         .card {
             position: relative;
-            background: rgba(14, 16, 28, 0.8);
+            background: rgba(14, 16, 28, 0.85);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
             border-radius: 28px;
@@ -189,6 +189,7 @@
             align-items: center;
             justify-content: center;
             margin: 0 auto 14px auto;
+            -webkit-tap-highlight-color: transparent;
         }
 
         .tap-btn small {
@@ -326,8 +327,6 @@
             <div class="counter-text"><span id="tap-count">0</span> / <span id="tap-goal">50</span> ТАПІВ</div>
         </div>
 
-        <button class="tap-btn" id="tap-btn">
+        <button class="tap-btn" id="tap-btn" type="button">
             ТАПАЙ!
             <small>+1 ДО СЛАВИ</small>
-        </button>
-

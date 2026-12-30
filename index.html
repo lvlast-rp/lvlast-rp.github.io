@@ -118,8 +118,19 @@
             <a href="https://youtube.com" target="_blank" class="btn-main">💻 Скачать на Windows</a>
             <a href="https://youtube.com" target="_blank" class="btn-main btn-android">📱 Скачать на Android</a>
         </div>
-        <div class="online-badge">● Сервер онлайн: 0 / 1000 игроков</div>
-    </div>
+        <style>
+@keyframes blinkOrange {
+    0%, 100% { opacity: 1; text-shadow: 0 0 10px #ff8c00; }
+    50% { opacity: 0.2; text-shadow: none; }
+}
+.orange-dot {
+    color: #ff8c00;
+    animation: blinkOrange 1.4s infinite ease-in-out;
+    display: inline-block;
+    margin-right: 4px;
+}
+</style>
+<div class="online-badge"><span class="orange-dot">●</span> Сервер онлайн: 0 / 1000 игроков</div>
 
 <div style="margin: -75px auto 0; width: 100%; display: flex; justify-content: center;">
     <button type="button" onclick="var ip='31.58.58.76:8153'; var el=document.createElement('textarea'); el.value=ip; el.setAttribute('readonly',''); el.style.position='fixed'; el.style.left='-9999px'; document.body.appendChild(el); el.select(); el.setSelectionRange(0,99999); document.execCommand('copy'); document.body.removeChild(el); var b=this; b.innerHTML='<span style=\'color:#4ade80;\'>✔ IP скопирован!</span>'; setTimeout(function(){ b.innerHTML='<span>IP: <b style=\'color:#ff4655;\'>'+ip+'</b></span><span style=\'background:rgba(255,255,255,0.1);padding:4px 10px;border-radius:6px;font-size:12px;\'>Копировать</span>'; }, 2000);" style="background: #151924; color: #ffffff; border: 1px solid rgba(255,255,255,0.15); padding: 10px 20px; border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin: 0 auto;">

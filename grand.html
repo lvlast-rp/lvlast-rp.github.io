@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STREET RP — Твоя історія на мобільному</title>
+  <script src="https://tailwindcss.com"></script>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #09090f;
+      color: #ffffff;
+    }
+    .neon-glow {
+      box-shadow: 0 0 25px rgba(236, 72, 153, 0.45);
+    }
+    .neon-text {
+      text-shadow: 0 0 20px rgba(236, 72, 153, 0.6);
+    }
+    .glass-card {
+      background: rgba(20, 20, 32, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pink-500 selection:text-white overflow-x-hidden">
+
+  <!-- Фонові неонові плями -->
+  <div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-purple-600/25 rounded-full blur-[120px]"></div>
+    <div class="absolute top-1/3 -right-40 w-96 h-96 bg-pink-600/20 rounded-full blur-[120px]"></div>
+  </div>
+
+  <!-- Навігація -->
+  <header class="sticky top-0 z-40 glass-card border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="#" class="text-2xl font-black tracking-wider uppercase">
+        STREET<span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-amber-400">RP</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-gray-300">
+        <a href="#start" class="hover:text-pink-400 transition">Як почати</a>
+        <a href="#servers" class="hover:text-pink-400 transition">Сервери</a>
+        <a href="#features" class="hover:text-pink-400 transition">Особливості</a>
+        <a href="#donate" class="hover:text-pink-400 transition">Поповнити рахунок</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button onclick="openModal('promo')" class="hidden sm:inline-flex px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border border-pink-500/50 text-pink-400 hover:bg-pink-500/10 transition">
+          Промокод
+        </button>
+        <a href="#start" class="px-5 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 neon-glow transition">
+          Грати зараз
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Головний екран (Hero) -->
+  <section class="relative pt-16 pb-24 px-4">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-card text-xs font-bold text-amber-400 uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-green-400 animate-ping"></span>
+          Загальний онлайн: <span id="total-online" class="text-white">4 892</span> гравців
+        </div>
+        <h1 class="text-4xl sm:text-6xl font-black uppercase leading-tight">
+          Стань ким завгодно у <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-400 to-amber-400 neon-text">великому місті</span>
+        </h1>
+        <p class="text-gray-400 text-base sm:text-lg max-w-xl leading-relaxed">
+          Відкритий світ прямо у твоєму смартфоні. Будуй бізнес, тюнінгуй ексклюзивні авто, вступай у фракції або стань лідером вулиць разом із тисячами гравців.
+        </p>
+        <div class="flex flex-wrap gap-4 pt-2">
+          <button onclick="openModal('download')" class="px-8 py-4 rounded-2xl font-extrabold uppercase tracking-wider text-sm bg-gradient-to-r from-pink-600 to-amber-500 hover:opacity-95 neon-glow transition flex items-center gap-3">
+            <span>Завантажити гру</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          </button>
+          <a href="#servers" class="px-8 py-4 rounded-2xl font-bold uppercase tracking-wider text-sm glass-card hover:border-white/25 transition">
+            Список серверів
+          </a>
+        </div>
+      </div>
+
+      <!-- Картка швидкого бонусу -->
+      <div class="lg:col-span-5">
+        <div class="glass-card rounded-3xl p-6 sm:p-8 border border-pink-500/30 relative overflow-hidden">
+          <div class="absolute top-0 right-0 bg-gradient-to-l from-amber-500 to-pink-600 text-[11px] font-black uppercase px-4 py-1 rounded-bl-2xl">
+            Бонус новачкам
+          </div>
+          <h3 class="text-2xl font-black uppercase mb-2">Стартовий пакет</h3>
+          <p class="text-gray-400 text-sm mb-6">Вводь промокод при реєстрації та забирай бонуси на старті:</p>
+          <ul class="space-y-3 text-sm font-semibold mb-6">
+            <li class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-lg bg-pink-500/20 text-pink-400 flex items-center justify-center font-bold">✓</span>
+              <span>50 000$ ігрової валюти</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-lg bg-pink-500/20 text-pink-400 flex items-center justify-center font-bold">✓</span>
+              <span>Спорткар на 7 днів безкоштовно</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-lg bg-pink-500/20 text-pink-400 flex items-center justify-center font-bold">✓</span>
+              <span>VIP-статус на 3 дні</span>
+            </li>
+          </ul>
+          <div class="flex items-center justify-between bg-black/50 border border-white/10 rounded-xl p-3">
+            <code id="promo-code" class="text-amber-400 font-black tracking-widest text-base">START2026</code>
+            <button onclick="copyPromo()" id="copy-btn" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold uppercase transition">
+              Копіювати
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Моніторинг серверів -->
+  <section id="servers" class="py-16 px-4 bg-black/30">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="text-pink-500 font-bold uppercase text-xs tracking-widest">Моніторинг</span>
+          <h2 class="text-3xl sm:text-4xl font-black uppercase mt-1">Обери свій сервер</h2>
+        </div>
+        <button onclick="refreshServers()" class="text-xs font-bold uppercase tracking-wider text-gray-400 hover:text-white flex items-center gap-2">
+          <span>↻ Оновити онлайн</span>
+        </button>
+      </div>
+
+      <div id="servers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Картки серверів генеруються через JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Як почати грати (3 кроки) -->
+  <section id="start" class="py-20 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-amber-400 font-bold uppercase text-xs tracking-widest">Швидкий старт</span>
+        <h2 class="text-3xl sm:text-4xl font-black uppercase mt-1">Як почати грати за 3 хвилини</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="glass-card rounded-3xl p-7 relative">
+          <div class="text-5xl font-black text-white/10 absolute top-5 right-6">01</div>
+          <h3 class="text-xl font-extrabold uppercase mb-3 text-pink-400">Завантаж лаунчер</h3>
+          <p class="text-gray-400 text-sm leading-relaxed mb-5">
+            Встанови офіційний додаток на Android або iOS. Лаунчер автоматично завантажить усі потрібні файли гри.
+          </p>
+          <button onclick="openModal('download')" class="text-xs font-black uppercase tracking-wider text-white hover:text-pink-400 transition">
+            Завантажити APK / AppStore →
+          </button>
+        </div>
+
+        <div class="glass-card rounded-3xl p-7 relative">
+          <div class="text-5xl font-black text-white/10 absolute top-5 right-6">02</div>
+          <h3 class="text-xl font-extrabold uppercase mb-3 text-purple-400">Створи персонажа</h3>
+          <p class="text-gray-400 text-sm leading-relaxed mb-5">
+            Придумай RP-нікнейм у форматі <span class="text-white font-semibold">Ім'я_Прізвище</span> та обери зовнішність свого героя.
+          </p>
+          <span class="text-xs font-bold uppercase tracking-wider text-gray-500">Приклад: Taras_Koval</span>
+        </div>
+
+        <div class="glass-card rounded-3xl p-7 relative">
+          <div class="text-5xl font-black text-white/10 absolute top-5 right-6">03</div>
+          <h3 class="text-xl font-extrabold uppercase mb-3 text-amber-400">Залітай на сервер</h3>
+          <p class="text-gray-400 text-sm leading-relaxed mb-5">
+            Обери будь-який вільний сервер, активуй стартовий промокод у меню гри та починай свій шлях до вершини.
+          </p>
+          <button onclick="copyPromo()" class="text-xs font-black uppercase tracking-wider text-amber-400 hover:underline">
+            Скопіювати промокод →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Особливості гри -->
+  <section id="features" class="py-16 px-4 bg-black/30">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl sm:text-4xl font-black uppercase mb-10 text-center">Що чекає на тебе у грі</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="glass-card rounded-3xl p-6 border-t-2 border-pink-500">
+          <h3 class="text-lg font-extrabold uppercase mb-2">Реальний автопарк</h3>

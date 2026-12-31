@@ -277,30 +277,3 @@
                 <span>Поддержка</span>
 <span style="font-size: 12px; font-weight: 600; background: rgba(0, 0, 0, 0.25); padding: 3px 10px; border-radius: 20px; color: rgba(255, 255, 255, 0.92);">Помощь 24/7</span>
             </a>
-
-<div id="nyCornerTimer" style="position: fixed; top: 84px; right: 16px; z-index: 95; background: rgba(16, 20, 31, 0.92); border: 1px solid rgba(255, 70, 85, 0.45); color: #ffffff; padding: 7px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; backdrop-filter: blur(8px); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);">
-    🎄 До НГ: <span id="nyTimeVal" style="color: #fde047; font-variant-numeric: tabular-nums;">00:00:00</span>
-</div>
-
-<script>
-(function() {
-    const val = document.getElementById('nyTimeVal');
-    const box = document.getElementById('nyCornerTimer');
-    function tick() {
-        const now = new Date();
-        const ny = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
-        const diff = ny - now;
-        if (diff <= 0) {
-            box.innerHTML = '🎉 С Новым Годом!';
-            return;
-        }
-        const d = Math.floor(diff / 86400000);
-        const h = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
-        const m = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
-        const s = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
-        val.textContent = (d > 0 ? d + 'д ' : '') + h + ':' + m + ':' + s;
-    }
-    tick();
-    setInterval(tick, 1000);
-})();
-</script>
